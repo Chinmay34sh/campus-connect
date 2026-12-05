@@ -1,4 +1,5 @@
 import os
+from uuid import UUID
 
 from dotenv import load_dotenv
 from flask import Flask, jsonify, request
@@ -52,11 +53,15 @@ def event_details(event_id):
 
 @app.post("/api/registrations")
 def create_registration():
-    """Create a registration; JSON must contain user_id and event_id."""
+    """Create a registration; provision a user when auth is intentionally absent."""
     payload = request.get_json(silent=True) or {}
     user_id, event_id = payload.get("user_id"), payload.get("event_id")
     if not user_id or not event_id:
         return jsonify({"error": "user_id and event_id are required"}), 400
+    try:
+        UUID(str(user_id))
+    except ValueError:
+        return jsonify({"error": "user_id must be a valid UUID"}), 400
 
     try:
         event_result = (
@@ -68,6 +73,22 @@ def create_registration():
         )
         if not event_result.data:
             return jsonify({"error": "Event not found"}), 404
+
+        # This app deliberately has no authentication. Ensure the FK target
+        # exists before inserting the registration.
+        user_result = (
+            supabase.table("users")
+            .select("id")
+            .eq("id", user_id)
+            .limit(1)
+            .execute()
+        )
+        if not user_result.data:
+            email = payload.get("email") or f"{str(user_id)[:8]}@campus.local"
+            role = payload.get("role") or "student"
+            supabase.table("users").insert(
+                {"id": user_id, "email": email, "role": role}
+            ).execute()
 
         duplicate = (
             supabase.table("registrations")

@@ -1,0 +1,471 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — CampusLoop Reports &amp; Analytics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#E07A2F',
+        'success': '#1B6B50',
+        'warning': '#B45309',
+        'light-primary': '#00523A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B6B50',
+        'light-on-primary-container': '#9DE9C7',
+        'light-secondary': '#984800',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBC8',
+        'light-on-secondary-container': '#512300',
+        'light-tertiary': '#743330',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDAD7',
+        'light-on-tertiary-container': '#571D1B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF8',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F7FAF8',
+        'light-surface-dim': '#D7DBD9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F2',
+        'light-surface-container': '#EBEFED',
+        'light-surface-container-high': '#E6E9E7',
+        'light-surface-container-highest': '#E0E3E1',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#DAE5DD',
+        'light-on-surface-variant': '#3F4944',
+        'light-outline': '#6F7973',
+        'light-outline-variant': '#BEC9C2',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1EF',
+        'light-inverse-primary': '#8AD6B5',
+        'dark-primary': '#8AD6B5',
+        'dark-on-primary': '#003827',
+        'dark-primary-container': '#1B6B50',
+        'dark-on-primary-container': '#9DE9C7',
+        'dark-secondary': '#FFB689',
+        'dark-on-secondary': '#512300',
+        'dark-secondary-container': '#AA5100',
+        'dark-on-secondary-container': '#FFE8DB',
+        'dark-tertiary': '#FFB3AE',
+        'dark-on-tertiary': '#571D1B',
+        'dark-tertiary-container': '#914A46',
+        'dark-on-tertiary-container': '#FFCEC9',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101413',
+        'dark-on-background': '#E0E3E1',
+        'dark-surface': '#101413',
+        'dark-surface-dim': '#101413',
+        'dark-surface-bright': '#363A39',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#181C1C',
+        'dark-surface-container': '#1C201F',
+        'dark-surface-container-high': '#272B2A',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E1',
+        'dark-surface-variant': '#3F4944',
+        'dark-on-surface-variant': '#BEC9C2',
+        'dark-outline': '#89938D',
+        'dark-outline-variant': '#3F4944',
+        'dark-inverse-surface': '#E0E3E1',
+        'dark-inverse-on-surface': '#2D3130',
+        'dark-inverse-primary': '#1B6B50',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Syne"', 'sans-serif'],
+        'headline': ['"Syne"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&amp;family=Manrope:wght@500;600;700&amp;family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navbar with Corner Role & DB ID Dropdowns -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+
+        <!-- Left Corner: Brand + Role Switcher Dropdown -->
+        <div class="flex items-center gap-gutter-md">
+          <a href="#top" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+            <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">hub</span>
+            </span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">CampusLoop</span>
+          </a>
+
+          <span class="h-5 w-px bg-light-outline-variant" aria-hidden="true"></span>
+
+          <!-- COMPONENT: dropdown-menu-with-icon (Role Switcher) -->
+          <div data-component-id="dropdown-menu-with-icon" data-component-type="dropdown-menu" data-component-variant="with-icon" class="relative inline-block">
+            <button id="roleDropdownBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="roleDropdownMenu" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-light-tertiary text-light-on-tertiary hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-tertiary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Admin</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+            </button>
+
+            <ul role="menu" id="roleDropdownMenu" hidden class="absolute left-0 mt-2 w-64 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-lg py-1.5 z-50">
+              <li role="presentation" class="px-3.5 py-1.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Switch Role</span>
+              </li>
+              <li role="menuitem" class="px-3.5 py-2.5 flex items-center justify-between gap-2.5 hover:bg-light-surface-container-low cursor-pointer">
+                <a href="../student-hub/StudentEventHub.html" class="flex items-center gap-2.5 w-full">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">school</span>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Student</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Register for campus events</span>
+                  </div>
+                </a>
+              </li>
+              <li role="menuitem" class="px-3.5 py-2.5 flex items-center justify-between gap-2.5 hover:bg-light-surface-container-low cursor-pointer">
+                <a href="../organizer-hub/OrganizerStudio.html" class="flex items-center gap-2.5 w-full">
+                  <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">campaign</span>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Organizer</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Create events + register</span>
+                  </div>
+                </a>
+              </li>
+              <li role="menuitem" class="px-3.5 py-2.5 flex items-center justify-between gap-2.5 bg-light-surface-container-low cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-title-md text-light-tertiary" aria-hidden="true">analytics</span>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Admin</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">View campus reports</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right Corner: Database ID Selector Dropdown -->
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: dropdown-menu-standard (Database ID Selector) -->
+          <div data-component-id="dropdown-menu-standard" data-component-type="dropdown-menu" data-component-variant="standard" class="relative inline-block">
+            <button id="idDropdownBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="idDropdownMenu" class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Database connected" class="inline-block w-2 h-2 rounded-full bg-success"></span>
+              <span id="activeIdCode" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">a-0001…9f10</span>
+              <span id="activeIdName" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hidden sm:inline">affairs.admin@campus.edu</span>
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+
+            <ul role="menu" id="idDropdownMenu" hidden class="absolute right-0 mt-2 w-80 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-lg py-1.5 z-50">
+              <li role="presentation" class="px-3.5 py-1.5 flex items-center justify-between border-b border-light-outline-variant mb-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">users (role: admin)</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">table: users</span>
+              </li>
+              <div id="idDropdownList"></div>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl pb-24 flex flex-col gap-section">
+
+      <!-- Header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tertiary uppercase tracking-wider">Campus Administration · Live Telemetry</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Event &amp; Attendance Reports</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Monitor club event capacity, student registration velocity, and semester turnout.</p>
+        </div>
+
+        <button id="exportReportBtn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Export CSV Report</span>
+        </button>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col justify-between gap-3 h-full">
+          <header class="flex items-center justify-between gap-2">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Active Campus Events</h3>
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">calendar_month</span>
+          </header>
+          <div class="flex items-center justify-between gap-2">
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">6</p>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">+2 this week</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col justify-between gap-3 h-full">
+          <header class="flex items-center justify-between gap-2">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Total Registrations</h3>
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">group_add</span>
+          </header>
+          <div class="flex items-center justify-between gap-2">
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary tabular-nums">278</p>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">86% capacity</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col justify-between gap-3 h-full">
+          <header class="flex items-center justify-between gap-2">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Top Performing Club</h3>
+            <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">emoji_events</span>
+          </header>
+          <div class="flex flex-col gap-0.5">
+            <p data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">ACM Tech Collective</p>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">94% avg turnout</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col justify-between gap-3 h-full">
+          <header class="flex items-center justify-between gap-2">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Near-Capacity Alerts</h3>
+            <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">warning</span>
+          </header>
+          <div class="flex items-center justify-between gap-2">
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-secondary tabular-nums">2</p>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">&gt;85% seats filled</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Event Registration Breakdown Table -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Event Registration Breakdown</h2>
+          <div class="flex items-center gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Filter Status:</span>
+            <select id="adminStatusFilter" aria-label="Filter report by status" class="rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface px-3 py-1.5 focus:border-light-primary focus:ring-light-primary">
+              <option value="all">All Statuses</option>
+              <option value="Filling Fast">Filling Fast</option>
+              <option value="Open">Open</option>
+            </select>
+          </div>
+        </div>
+
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-5 py-3.5"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Event (events.title)</span></th>
+                <th scope="col" class="px-5 py-3.5"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">event_id (uuid)</span></th>
+                <th scope="col" class="px-5 py-3.5"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">organizer_id (uuid)</span></th>
+                <th scope="col" class="px-5 py-3.5"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Registrations / Capacity</span></th>
+                <th scope="col" class="px-5 py-3.5"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">events.status</span></th>
+              </tr>
+            </thead>
+            <tbody id="adminReportTableBody" class="divide-y divide-light-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Subtle Action Toast -->
+    <div id="toastBanner" role="status" aria-live="polite" hidden class="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-md bg-light-inverse-surface text-light-inverse-on-surface shadow-lg flex items-center gap-2.5">
+      <span class="material-symbols-outlined text-title-md text-light-inverse-primary" aria-hidden="true">check_circle</span>
+      <span id="toastMessage" data-design-text-token="body-md" class="font-body text-body-md">Updated</span>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const ADMINS = [
+        { id: "c3d4e5f6-0001-4a2c-9d30-001122336601", shortId: "a-0001…9f10", email: "affairs.admin@campus.edu", role: "admin" },
+        { id: "c3d4e5f6-0004-4a2c-9d30-001122336602", shortId: "a-0004…9f10", email: "dean.ops@campus.edu", role: "admin" }
+      ];
+
+      const EVENTS = [
+        { id: "e9000001-1a2b-4c3d-8e4f-100000000001", title: "Botanical Quad Acoustic Night", organizer_id: "b2c3d4e5-0219-4f1b-9c20-001122335502", registered: 54, capacity: 60 },
+        { id: "e9000002-1a2b-4c3d-8e4f-100000000002", title: "24-Hour Campus Design & Code Jam", organizer_id: "b2c3d4e5-0104-4f1b-9c20-001122335501", registered: 74, capacity: 80 },
+        { id: "e9000003-1a2b-4c3d-8e4f-100000000003", title: "Autonomous Rover Live Demo", organizer_id: "b2c3d4e5-0307-4f1b-9c20-001122335503", registered: 38, capacity: 60 },
+        { id: "e9000004-1a2b-4c3d-8e4f-100000000004", title: "Amphitheater Indie Film Night", organizer_id: "b2c3d4e5-0219-4f1b-9c20-001122335502", registered: 62, capacity: 90 },
+        { id: "e9000005-1a2b-4c3d-8e4f-100000000005", title: "Founders & Interns Coffee Chat", organizer_id: "b2c3d4e5-0104-4f1b-9c20-001122335501", registered: 28, capacity: 40 },
+        { id: "e9000006-1a2b-4c3d-8e4f-100000000006", title: "Winter Hardware & PCB Workshop", organizer_id: "b2c3d4e5-0307-4f1b-9c20-001122335503", registered: 22, capacity: 30 }
+      ];
+
+      let currentUserId = ADMINS[0].id;
+      let toastTimer = null;
+
+      const roleDropdownBtn = document.getElementById("roleDropdownBtn");
+      const roleDropdownMenu = document.getElementById("roleDropdownMenu");
+      const idDropdownBtn = document.getElementById("idDropdownBtn");
+      const idDropdownMenu = document.getElementById("idDropdownMenu");
+      const idDropdownList = document.getElementById("idDropdownList");
+      const activeIdCode = document.getElementById("activeIdCode");
+      const activeIdName = document.getElementById("activeIdName");
+      const adminStatusFilter = document.getElementById("adminStatusFilter");
+      const adminReportTableBody = document.getElementById("adminReportTableBody");
+      const exportReportBtn = document.getElementById("exportReportBtn");
+      const toastBanner = document.getElementById("toastBanner");
+      const toastMessage = document.getElementById("toastMessage");
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastBanner.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toastBanner.hidden = true; }, 2400);
+      }
+
+      function renderIdDropdown() {
+        const rec = ADMINS.find((a) => a.id === currentUserId) || ADMINS[0];
+        activeIdCode.textContent = rec.shortId;
+        activeIdName.textContent = rec.email;
+
+        idDropdownList.innerHTML = ADMINS.map((item) => {
+          const isActive = item.id === currentUserId;
+          return `
+            <li role="menuitem" data-db-id="${item.id}" tabindex="0" class="db-id-option px-3.5 py-2.5 flex items-center justify-between gap-2 hover:bg-light-surface-container-low cursor-pointer">
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface truncate">${item.id}</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">${item.email} · ${item.role}</span>
+              </div>
+              ${isActive ? '<span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">check</span>' : ""}
+            </li>
+          `;
+        }).join("");
+
+        idDropdownList.querySelectorAll(".db-id-option").forEach((el) => {
+          el.addEventListener("click", () => {
+            currentUserId = el.getAttribute("data-db-id");
+            idDropdownMenu.hidden = true;
+            renderIdDropdown();
+            showToast("Switched admin user_id to " + (ADMINS.find((a) => a.id === currentUserId) || ADMINS[0]).email);
+          });
+        });
+      }
+
+      function renderTable() {
+        const filter = adminStatusFilter.value;
+        const rows = EVENTS.map((evt) => {
+          const pct = Math.round((evt.registered / evt.capacity) * 100);
+          const status = pct >= 85 ? "Filling Fast" : "Open";
+          return { evt, pct, status };
+        }).filter((r) => filter === "all" || r.status === filter);
+
+        adminReportTableBody.innerHTML = rows.map(({ evt, pct, status }) => {
+          const badgeClass = status === "Filling Fast"
+            ? "bg-light-secondary-container text-light-on-secondary-container"
+            : "bg-light-surface-variant text-light-primary";
+          return `
+            <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <td class="px-5 py-3.5"><span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">${evt.title}</span></td>
+              <td class="px-5 py-3.5"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">${evt.id.slice(0, 13)}…</span></td>
+              <td class="px-5 py-3.5"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">${evt.organizer_id.slice(0, 13)}…</span></td>
+              <td class="px-5 py-3.5"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">${evt.registered} / ${evt.capacity} (${pct}%)</span></td>
+              <td class="px-5 py-3.5"><span class="inline-flex px-2.5 py-1 rounded-full font-label text-label-sm ${badgeClass}">${status}</span></td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      roleDropdownBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        roleDropdownMenu.hidden = !roleDropdownMenu.hidden;
+        idDropdownMenu.hidden = true;
+      });
+      idDropdownBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        idDropdownMenu.hidden = !idDropdownMenu.hidden;
+        roleDropdownMenu.hidden = true;
+      });
+      document.addEventListener("click", () => {
+        roleDropdownMenu.hidden = true;
+        idDropdownMenu.hidden = true;
+      });
+
+      adminStatusFilter.addEventListener("change", renderTable);
+      exportReportBtn.addEventListener("click", () => showToast("Campus attendance report exported (CSV ready)"));
+
+      renderIdDropdown();
+      renderTable();
+    })();
+  </script>
+
+
+</body></html>
