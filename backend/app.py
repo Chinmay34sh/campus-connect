@@ -40,6 +40,24 @@ def list_events():
         return database_error(error)
 
 
+@app.get("/api/users")
+def list_users():
+    """Search users for the no-auth identity selector."""
+    search = request.args.get("search", "").strip().lower()
+    try:
+        result = supabase.table("users").select("id, email, role").execute()
+        users = result.data
+        if search:
+            users = [
+                user for user in users
+                if search in str(user.get("id", "")).lower()
+                or search in str(user.get("email", "")).lower()
+            ]
+        return jsonify(users), 200
+    except APIError as error:
+        return database_error(error)
+
+
 @app.get("/api/events/<event_id>")
 def event_details(event_id):
     try:

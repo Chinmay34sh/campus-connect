@@ -92,7 +92,7 @@ function App() {
   }, [notice]);
 
   return <div className="app-shell">
-    <Header role={role} person={person} onRole={changeRole} onPerson={setPerson} onSchedule={() => setScheduleOpen(true)} scheduleCount={mine.length} />
+    <Header role={role} person={person} events={events} onRole={changeRole} onPerson={setPerson} onSchedule={() => setScheduleOpen(true)} scheduleCount={mine.length} />
     <main className="page-wrap">
       {error && <div className="alert error"><span>!</span>{error}<button onClick={() => window.location.reload()}>Retry</button></div>}
       {loading ? <div className="loading"><span className="spinner" /> Loading campus events…</div> : <>
@@ -108,14 +108,15 @@ function App() {
   </div>;
 }
 
-function Header({ role, person, onRole, onPerson, onSchedule, scheduleCount }) {
+function Header({ role, person, events, onRole, onPerson, onSchedule, scheduleCount }) {
   const [roleOpen, setRoleOpen] = useState(false);
   const [personOpen, setPersonOpen] = useState(false);
   const [idQuery, setIdQuery] = useState("");
   const roleLabel = role[0].toUpperCase() + role.slice(1);
-  const matchingPeople = PEOPLE.filter((item) => `${item.id} ${item.email} ${item.role}`.toLowerCase().includes(idQuery.toLowerCase()));
-  const selectUserId = (id, email = "Selected user") => {
-    onPerson({ id, email, role: person.role, short: shortId(id) });
+  const backendPeople = [...new Set(events.map((event) => event.organizer_id).filter(Boolean))].map((id) => ({ id, email: "Organizer ID from /api/events", role: "organizer", short: shortId(id) }));
+  const matchingPeople = backendPeople.filter((item) => `${item.id} ${item.email}`.toLowerCase().includes(idQuery.toLowerCase()));
+  const selectUserId = (id, email = "Selected user", selectedRole = person.role) => {
+    onPerson({ id, email, role: selectedRole, short: shortId(id) });
     setIdQuery("");
     setPersonOpen(false);
   };
@@ -126,8 +127,8 @@ function Header({ role, person, onRole, onPerson, onSchedule, scheduleCount }) {
       </div>
     </div>
     <div className="header-actions">{role !== "admin" && <button className="schedule-button" onClick={onSchedule}>▣ <span>My Schedule</span><b>{scheduleCount}</b></button>}
-      <div className="menu-wrap"><button className="identity-pill" onClick={() => setPersonOpen(!personOpen)}><i /> <code>{person.short}</code><span className="identity-email">{person.email}</span>⌄</button>
-        {personOpen && <div className="dropdown identity-menu"><div className="drop-label">Search user ID</div><div className="id-search"><span>⌕</span><input autoFocus value={idQuery} onChange={(event) => setIdQuery(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && idQuery.trim()) selectUserId(idQuery.trim()); }} placeholder="Paste a user UUID…" /></div>{idQuery.trim() && <button className="custom-id" onClick={() => selectUserId(idQuery.trim())}><code>{idQuery.trim()}</code><small>Use this user_id</small><b>↵</b></button>}<div className="drop-label">Known identities</div>{matchingPeople.map((item) => <button key={item.id} className={item.id === person.id ? "selected" : ""} onClick={() => selectUserId(item.id, item.email)}><code>{item.id}</code><small>{item.email} · {item.role}</small>{item.id === person.id && "✓"}</button>)}{!matchingPeople.length && !idQuery.trim() && <div className="no-results">No user identities found.</div>}</div>}
+      <div className="menu-wrap"><button className="identity-pill" onClick={() => { const opening = !personOpen; setPersonOpen(opening); if (opening) setIdQuery(""); }}><i /> <code>{person.short}</code><span className="identity-email">{person.email}</span>⌄</button>
+        {personOpen && <div className="dropdown identity-menu"><div className="drop-label">Search UUID from deployed API</div><div className="id-search"><span>⌕</span><input autoFocus value={idQuery} onChange={(event) => setIdQuery(event.target.value)} placeholder="Type or paste a user UUID…" /></div>{idQuery.trim() && <button className="custom-id" onClick={() => selectUserId(idQuery.trim())}><code>{idQuery.trim()}</code><small>Select this user_id</small><b>↵</b></button>}<div className="drop-label">Organizer UUIDs from /api/events</div>{matchingPeople.map((item) => <button key={item.id} className={item.id === person.id ? "selected" : ""} onClick={() => selectUserId(item.id, item.email, item.role)}><code>{item.id}</code><small>{item.email}</small>{item.id === person.id && "✓"}</button>)}{!matchingPeople.length && !idQuery.trim() && <div className="no-results">No organizer UUIDs returned yet.</div>}{!matchingPeople.length && idQuery.trim() && <div className="no-results">Select the UUID above to use it.</div>}</div>}
       </div>
     </div>
   </div></header>;
